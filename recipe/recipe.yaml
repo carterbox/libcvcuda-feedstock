@@ -37,9 +37,9 @@ outputs:
       script:
         file: build.sh
         env:
-          c_stdlib_version: ${{ c_stdlib_version }}
-          cxx_compiler_version: ${{ cxx_compiler_version }}
-          cuda_arch_version: ${{ cuda_arch_version }}
+          c_stdlib_version: ${{ c_stdlib_version | default("") }}
+          cxx_compiler_version: ${{ cxx_compiler_version | default("") }}
+          cuda_arch_version: ${{ cuda_arch_version | default("") }}
     requirements:
       build:
         - ${{ compiler('c') }}
